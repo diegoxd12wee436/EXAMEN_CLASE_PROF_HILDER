@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diego Morales — Desarrollador .NET</title>
+  <meta name="description" content="Portafolio de Diego Alejandro Morales Saavedra, desarrollador .NET y C#." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="cursor-dot"></div>
+  <div class="cursor-ring"></div>
+
+  <!-- ============ HEADER (igual en las 4 vistas) ============ -->
+  <header class="site-header">
+    <a href="index.html" class="brand" data-testid="header-logo">
+      <span class="status-dot"></span>      
+      <span>— DIEGO MORALES</span>
+    </a>
+    <nav class="main-nav">
+      <a class="nav-link active" data-testid="nav-link-index" href="index.html"><sup>01</sup>PORTAFOLIO</a>
+      <a class="nav-link" data-testid="nav-link-repositorios" href="repositorios.html"><sup>02</sup>REPOSITORIOS</a>
+      <a class="nav-link" data-testid="nav-link-cv" href="cv.html"><sup>03</sup>CV</a>
+      <a class="nav-link" data-testid="nav-link-contacto" href="contacto.html"><sup>04</sup>CONTACTO</a>
+    </nav>
+    <button class="menu-toggle" data-testid="menu-toggle" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+  </header>
+
+  <main class="page">
+    <!-- ============ HERO CINÉTICO ============ -->
+    <section class="hero container">
+      <div class="hero-text">
+        <p class="hero-kicker">[ 01 · PORTAFOLIO — DESARROLLADOR .NET / REMOTO ]</p>
+        <h1 class="hero-title" data-testid="hero-title">
+          <span class="hero-line"><span>DIEGO</span></span>
+          <span class="hero-line"><span class="outline">MORALES</span></span>
+        </h1>
+        <p class="hero-desc">
+          Desarrollador <strong>.NET y C#</strong>. Lo que más disfruto es crear aplicaciones de
+          escritorio: desde <strong>WinForms</strong> hasta sistemas web con <strong>ASP.NET Core</strong>.
+          También programo un poco en <strong>C++</strong>.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" data-testid="hero-cta-repos" href="repositorios.html">VER PROYECTOS <span class="arrow">→</span></a>
+          <a class="btn" data-testid="hero-cta-cv" href="cv.html">MI CV <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <figure class="hero-portrait">
+        <div class="portrait-frame">
+          <img data-testid="hero-avatar" src="https://avatars.githubusercontent.com/u/207622253?v=4" alt="Diego Alejandro Morales Saavedra" />
+        </div>
+        <figcaption class="portrait-caption">
+          <span><b>@</b>diegoxd12wee436</span>
+          <span>GITHUB / DEV</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ MIS MEJORES PROYECTOS ============ -->
+    <section class="section container">
+      <div class="section-head" data-reveal>
+        <span class="section-index">02 /</span>
+        <div>
+          <h2 class="section-title">Mis mejores proyectos</h2>
+          <p class="section-sub">Una muestra — el resto vive en GitHub y se actualiza solo.</p>
+        </div>
+      </div>
+      <div class="featured-grid">
+        <a class="project-card" data-testid="project-card-fluentwinforms" data-reveal href="https://github.com/diegoxd12wee436/FluentWinForms" target="_blank" rel="noopener">
+          <span class="project-num">01</span>
+          <div class="project-top"><span class="project-tag">C# / WINFORMS</span><span class="stars">★ 31</span></div>
+          <h3>FluentWinForms</h3>
+          <p>Componentes de interfaz moderna estilo Fluent Design para aplicaciones de escritorio WinForms.</p>
+          <span class="project-link">VER EN GITHUB <i class="arrow">→</i></span>
+        </a>
+        <a class="project-card" data-testid="project-card-fitbite" data-reveal data-delay="0.12" href="https://github.com/diegoxd12wee436/Fit_Bite" target="_blank" rel="noopener">
+          <span class="project-num">02</span>
+          <div class="project-top"><span class="project-tag">C# / DESKTOP</span><span class="stars">★ 0</span></div>
+          <h3>Fit_Bite</h3>
+          <p>Aplicación de nutrición y hábitos saludables desarrollada en el ecosistema .NET.</p>
+          <span class="project-link">VER EN GITHUB <i class="arrow">→</i></span>
+        </a>
+        <a class="project-card" data-testid="project-card-all-repos" data-reveal data-delay="0.24" href="repositorios.html">
+          <span class="project-num">03</span>
+          <div class="project-top"><span class="project-tag">API EN VIVO</span><span class="stars">+10</span></div>
+          <h3>Todos mis repos</h3>
+          <p>La vista de repositorios carga mis proyectos reales directamente desde la API de GitHub.</p>
+          <span class="project-link">EXPLORAR <i class="arrow">→</i></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ CTA ============ -->
+    <div class="container">
+      <div class="cta-bar" data-reveal>
+        <h2>¿Tienes un proyecto<br />en mente? <em>Hablemos.</em></h2>
+        <a class="btn btn-solid" data-testid="cta-contact-button" href="contacto.html">IR A CONTACTO <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span>© <span class="js-year"></span> DIEGO A. MORALES SAAVEDRA</span>
+    <span>HECHO A MANO — HTML / CSS / JS</span>
+    <a href="https://github.com/diegoxd12wee436" target="_blank" rel="noopener">GITHUB ↗</a>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.0.45/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
