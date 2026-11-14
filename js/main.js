@@ -44,6 +44,37 @@ if (menuToggle) {
   );
 }
 
+/* ---------- Tema claro / oscuro ---------- */
+const themeToggle = document.querySelector('.theme-toggle');
+if (themeToggle) {
+  themeToggle.addEventListener('click', () => {
+    const claro = document.documentElement.classList.toggle('light');
+    localStorage.setItem('tema', claro ? 'claro' : 'oscuro');
+  });
+}
+
+/* ---------- Contribuciones del año (API pública) ---------- */
+const contribEl = document.getElementById('contrib-count');
+if (contribEl) {
+  const year = new Date().getFullYear();
+  const yearEl = document.getElementById('contrib-year');
+  if (yearEl) yearEl.textContent = year;
+  const animar = (total) => {
+    const obj = { n: 0 };
+    gsap.to(obj, {
+      n: total,
+      duration: 1.6,
+      ease: 'power2.out',
+      onUpdate: () => { contribEl.textContent = Math.round(obj.n).toLocaleString('es-NI'); },
+    });
+  };
+  fetch(`https://github-contributions-api.jogruber.de/v4/diegoxd12wee436?y=${year}`)
+    .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+    .then((d) => animar(d.total?.[year] || 0))
+    .catch(() => { contribEl.textContent = '350+'; });
+}
+
+
 /* ---------- HERO: revelado cinético línea por línea ---------- */
 const heroLines = document.querySelectorAll('.hero-line > span');
 if (heroLines.length) {

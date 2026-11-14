@@ -11,7 +11,59 @@ const LANG_COLORS = {
 const list = document.getElementById('repo-list');
 const searchInput = document.querySelector('[data-testid="repo-search-input"]');
 const countEl = document.getElementById('repo-count');
+const summaryEl = document.getElementById('lang-summary');
+const ribbonEl = document.getElementById('lang-ribbon');
+const chipsEl = document.getElementById('lang-chips');
 let repos = [];
+let langActivo = '';
+
+/* Construye la cinta + chips con los lenguajes de los repos */
+function renderLangs(items) {
+  const conteo = {};
+  items.forEach((r) => { if (r.language) conteo[r.language] = (conteo[r.language] || 0) + 1; });
+  const langs = Object.entries(conteo).sort((a, b) => b[1] - a[1]);
+  if (!langs.length) return;
+  const total = langs.reduce((s, [, n]) => s + n, 0);
+
+  summaryEl.hidden = false;
+  ribbonEl.innerHTML = langs.map(([lang, n], i) => {
+    const color = LANG_COLORS[lang] || '#71717A';
+    return `<span class="lang-seg" data-lang="${lang}" title="${lang} · ${n} repos"
+      style="flex:${n}; background:${color}; animation-delay:${i * 0.09}s"></span>`;
+  }).join('');
+
+  chipsEl.innerHTML = langs.map(([lang, n]) => {
+    const color = LANG_COLORS[lang] || '#71717A';
+    const pct = Math.round((n / total) * 100);
+    return `<button class="lang-chip" data-lang="${lang}" data-testid="lang-chip-${lang}">
+      <span class="dot" style="background:${color}"></span>${lang}
+      <span class="pct">${n} · ${pct}%</span>
+    </button>`;
+  }).join('');
+
+  [...ribbonEl.children, ...chipsEl.children].forEach((el) => {
+    el.addEventListener('click', () => filtrarPorLang(el.dataset.lang));
+  });
+}
+
+function filtrarPorLang(lang) {
+  langActivo = langActivo === lang ? '' : lang;
+  document.querySelectorAll('.lang-chip, .lang-seg').forEach((el) =>
+    el.classList.toggle('on', !!langActivo && el.dataset.lang === langActivo)
+  );
+  searchInput.value = '';
+  aplicarFiltro();
+}
+
+function aplicarFiltro() {
+  const q = searchInput.value.toLowerCase();
+  render(repos.filter((r) =>
+    (!langActivo || r.language === langActivo) &&
+    (r.name.toLowerCase().includes(q) ||
+      (r.language || '').toLowerCase().includes(q) ||
+      (r.description || '').toLowerCase().includes(q))
+  ));
+}
 
 function skeletons() {
   list.innerHTML = Array.from({ length: 5 }, () => `
@@ -41,7 +93,7 @@ function render(items) {
           <div class="repo-meta" style="margin-top:.5rem">
             <span class="stat">★ <b>${r.stargazers_count}</b></span>
             <span class="stat">⑂ <b>${r.forks_count}</b></span>
-            <span class="stat">ACT. ${new Date(r.updated_at).toLocaleDateString('es-CO')}</span>
+            <span class="stat">ACT. ${new Date(r.updated_at).toLocaleDateString('es-NI')}</span>
           </div>
         </div>
         <p class="repo-desc">${r.description || 'Sin descripción — explora el código directamente en GitHub.'}</p>
@@ -56,6 +108,7 @@ async function loadRepos() {
     const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     repos = await res.json();
+    renderLangs(repos);
     render(repos);
   } catch (err) {
     list.innerHTML = `
@@ -65,13 +118,6 @@ async function loadRepos() {
   }
 }
 
-searchInput.addEventListener('input', () => {
-  const q = searchInput.value.toLowerCase();
-  render(repos.filter((r) =>
-    r.name.toLowerCase().includes(q) ||
-    (r.language || '').toLowerCase().includes(q) ||
-    (r.description || '').toLowerCase().includes(q)
-  ));
-});
+searchInput.addEventListener('input', aplicarFiltro);
 
 loadRepos();
